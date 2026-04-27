@@ -5,7 +5,7 @@ local CoreGui = game:GetService("CoreGui")
 local Player = Players.LocalPlayer
 
 local DB_BASE_URL = "https://xmessagess-default-rtdb.europe-west1.firebasedatabase.app/keys/"
-local SCRIPT_URL = ""
+local SCRIPT_URL = "" --СЮДА ВСТАВЬ СКРИПТ ЧИТА КОТОРЫЙ У ТЕБЯ ЕСТЬ
 
 local guiParent = pcall(function() return CoreGui.Name end) and CoreGui or Player:WaitForChild("PlayerGui")
 
@@ -14,14 +14,14 @@ ScreenGui.Name = "PremiumLoaderV4"
 ScreenGui.ResetOnSpawn = false
 ScreenGui.Parent = guiParent
 
--- === ГЛАВНОЕ ОКНО (ВХОД) ===
+
 local Main = Instance.new("Frame")
 Main.Size = UDim2.new(0, 320, 0, 190)
 Main.Position = UDim2.new(0.5, -160, 0.5, -95)
 Main.BackgroundColor3 = Color3.fromRGB(15, 15, 18)
 Main.BorderSizePixel = 0
 Main.Active = true
-Main.Draggable = true -- Окно входа двигать МОЖНО
+Main.Draggable = true 
 Main.ClipsDescendants = true
 Main.Parent = ScreenGui
 
@@ -94,11 +94,10 @@ local function createCompactTimer(expiry)
 
     local TFrame = Instance.new("Frame", ScreenGui)
     TFrame.Size = UDim2.new(0, 150, 0, 35)
-    TFrame.Position = UDim2.new(1, 200, 0, 15) -- За экраном
+    TFrame.Position = UDim2.new(1, 200, 0, 15) 
     TFrame.AnchorPoint = Vector2.new(1, 0)
     TFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 18)
-    
-    -- ОТКЛЮЧЕНО ПЕРЕТАСКИВАНИЕ
+  
     TFrame.Active = false 
     TFrame.Draggable = false 
     
@@ -107,7 +106,7 @@ local function createCompactTimer(expiry)
     TStroke.Color = Color3.fromRGB(0, 255, 128)
     TStroke.Thickness = 1.5
     
-    -- Плавный выезд
+    
     TweenService:Create(TFrame, TweenInfo.new(0.6, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Position = UDim2.new(1, -15, 0, 15)}):Play()
 
     local TimeLbl = Instance.new("TextLabel", TFrame)
@@ -127,7 +126,7 @@ local function createCompactTimer(expiry)
             local m = math.floor((left % 3600) / 60)
             local s = left % 60
             
-            -- Формат: 0д | 00:00:00 (Оставил секунды, чтобы было видно, что таймер не завис)
+            
             TimeLbl.Text = string.format("%dд | %02d:%02d:%02d", d, h, m, s)
         end
     end)
